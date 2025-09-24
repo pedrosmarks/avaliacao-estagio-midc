@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Cardapio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Cardapio do Restaurante</h1>
+
+    
+    <div>
+        <input type="text" id="busca" placeholder="Buscar comida...">
+        <button onclick="buscar()">Buscar</button>
+        
+        <select id="categoria" onchange="filtrar()">
+            <option value="">Todas</option>
+            <option value="Lanches">Lanches</option>
+            <option value="Pizzas">Pizzas</option>
+            <option value="Bebidas">Bebidas</option>
+            <option value="Acompanhamentos">Acompanhamentos</option>
+            <option value="Sobremesas">Sobremesas</option>
+        </select>
+    </div>
+
+    <div id="cardapio">
+        <!-- itens vao aparecer aqui -->
+    </div>
+
+    <div id="carrinho">
+        <h2>Carrinho</h2>
+        <div id="itens-carrinho"></div>
+        <p>Total: R$ <span id="total">0.00</span></p>
+        <button onclick="finalizar()">Fazer Pedido</button>
+    </div>
+
+    
+    <!-- popup para fazer pedido -->
+    <div id="popup" style="display: none;">
+        <div>
+            <h3>Seu Pedido</h3>
+            <label>Nome:</label>
+            <input type="text" id="nome">
+            <br><br>
+            <label>Observacoes:</label>
+            <textarea id="obs"></textarea>
+            <br><br>
+            <button onclick="enviarPedido()">Enviar</button>
+            <button onclick="fecharPopup()">Cancelar</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

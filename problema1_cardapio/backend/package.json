@@ -1,0 +1,17 @@
+{
+  "name": "cardapio-backend",
+  "version": "1.0.0",
+  "description": "Backend para sistema de cardápio e pedidos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["cardapio", "pedidos", "nodejs", "express"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}

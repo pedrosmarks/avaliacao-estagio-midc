@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1758713945935,
+    "nomeCliente": "pedro",
+    "observacoes": "top",
+    "itens": [
+      {
+        "id": 10,
+        "nome": "Água Mineral",
+        "preco": 2.5,
+        "quantidade": 1,
+        "subtotal": 2.5
+      }
+    ],
+    "total": 2.5,
+    "dataHora": "2025-09-24T11:39:05.935Z"
+  }
+]

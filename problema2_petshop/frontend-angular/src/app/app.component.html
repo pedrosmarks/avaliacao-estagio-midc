@@ -1,0 +1,134 @@
+<div class="container mt-4">
+  <h1 class="text-center mb-4">Sistema Petshop</h1>
+  
+  <div class="card mb-4">
+    <div class="card-header">
+      <h3>Cadastrar Pet</h3>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="cadastrarPet()">
+        <div class="row">
+          <div class="col-md-4">
+            <label class="form-label">Nome:</label>
+            <input type="text" class="form-control" [(ngModel)]="novoPet.nome" name="nome" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Espécie:</label>
+            <select class="form-select" [(ngModel)]="novoPet.especie" name="especie" required>
+              <option value="">Selecione...</option>
+              <option value="Cachorro">Cachorro</option>
+              <option value="Gato">Gato</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Tutor:</label>
+            <input type="text" class="form-control" [(ngModel)]="novoPet.tutor" name="tutor" required>
+          </div>
+        </div>
+        <br>
+        <button type="submit" class="btn btn-primary">Cadastrar Pet</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <label class="form-label">Buscar por nome:</label>
+          <input type="text" class="form-control" [(ngModel)]="busca" name="busca" (input)="buscarPets()" placeholder="Digite o nome...">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Filtrar por espécie:</label>
+          <select class="form-select" [(ngModel)]="filtroEspecie" name="filtroEspecie" (change)="buscarPets()">
+            <option value="">Todas</option>
+            <option value="Cachorro">Cachorro</option>
+            <option value="Gato">Gato</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3>Pets Cadastrados</h3>
+    </div>
+    <div class="card-body">
+      <table class="table table-striped" *ngIf="pets.length > 0">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Espécie</th>
+            <th>Tutor</th>
+            <th>Data Cadastro</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let pet of pets">
+            <td>{{pet.nome}}</td>
+            <td>{{pet.especie}}</td>
+            <td>{{pet.tutor}}</td>
+            <td>{{formatarData(pet.criado_em)}}</td>
+            <td>
+              <button class="btn btn-sm btn-info me-2" (click)="verHistorico(pet)">
+                Histórico
+              </button>
+              <button class="btn btn-sm btn-success me-2" (click)="abrirModalServico(pet)">
+                + Serviço
+              </button>
+              <button class="btn btn-sm btn-danger" (click)="excluirPet(pet)">
+                Excluir
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="pets.length === 0" class="text-center">Nenhum pet encontrado.</p>
+    </div>
+  </div>
+
+  <!-- Modal Histórico -->
+  <div *ngIf="mostrarHistorico" class="modal" style="display: block; background-color: rgba(0,0,0,0.5);">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Histórico - {{petSelecionado?.nome}}</h5>
+          <button type="button" class="btn-close" (click)="fecharHistorico()"></button>
+        </div>
+        <div class="modal-body">
+          <div *ngFor="let servico of servicosPet" class="mb-2">
+            <strong>{{servico.descricao}}</strong><br>
+            <small>{{formatarData(servico.data)}}</small>
+            <hr>
+          </div>
+          <p *ngIf="servicosPet.length === 0">Nenhum serviço registrado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Serviço -->
+  <div *ngIf="mostrarModalServico" class="modal" style="display: block; background-color: rgba(0,0,0,0.5);">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Adicionar Serviço - {{petSelecionado?.nome}}</h5>
+          <button type="button" class="btn-close" (click)="fecharModalServico()"></button>
+        </div>
+        <div class="modal-body">
+          <form (ngSubmit)="adicionarServico()">
+            <div class="mb-3">
+              <label class="form-label">Descrição:</label>
+              <textarea class="form-control" [(ngModel)]="novoServico.descricao" name="descricao" required rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Adicionar Serviço</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

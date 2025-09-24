@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "nome": "Hambúrguer Clássico",
+    "categoria": "Lanches",
+    "preco": 15.90,
+    "descricao": "Hambúrguer com carne, alface, tomate e maionese"
+  },
+  {
+    "id": 2,
+    "nome": "Cheeseburger",
+    "categoria": "Lanches",
+    "preco": 17.90,
+    "descricao": "Hambúrguer com carne, queijo, alface, tomate e maionese"
+  },
+  {
+    "id": 3,
+    "nome": "X-Bacon",
+    "categoria": "Lanches",
+    "preco": 19.90,
+    "descricao": "Hambúrguer com carne, bacon, queijo, alface, tomate e maionese"
+  },
+  {
+    "id": 4,
+    "nome": "Pizza Margherita",
+    "categoria": "Pizzas",
+    "preco": 25.90,
+    "descricao": "Pizza com molho de tomate, mozzarella e manjericão"
+  },
+  {
+    "id": 5,
+    "nome": "Pizza Pepperoni",
+    "categoria": "Pizzas",
+    "preco": 28.90,
+    "descricao": "Pizza com molho de tomate, mozzarella e pepperoni"
+  },
+  {
+    "id": 6,
+    "nome": "Pizza Quatro Queijos",
+    "categoria": "Pizzas",
+    "preco": 32.90,
+    "descricao": "Pizza com quatro tipos de queijo"
+  },
+  {
+    "id": 7,
+    "nome": "Coca-Cola",
+    "categoria": "Bebidas",
+    "preco": 4.50,
+    "descricao": "Refrigerante Coca-Cola 350ml"
+  },
+  {
+    "id": 8,
+    "nome": "Guaraná",
+    "categoria": "Bebidas",
+    "preco": 4.00,
+    "descricao": "Refrigerante Guaraná 350ml"
+  },
+  {
+    "id": 9,
+    "nome": "Suco de Laranja",
+    "categoria": "Bebidas",
+    "preco": 6.50,
+    "descricao": "Suco natural de laranja 400ml"
+  },
+  {
+    "id": 10,
+    "nome": "Água Mineral",
+    "categoria": "Bebidas",
+    "preco": 2.50,
+    "descricao": "Água mineral 500ml"
+  },
+  {
+    "id": 11,
+    "nome": "Batata Frita",
+    "categoria": "Acompanhamentos",
+    "preco": 8.90,
+    "descricao": "Porção de batata frita crocante"
+  },
+  {
+    "id": 12,
+    "nome": "Onion Rings",
+    "categoria": "Acompanhamentos",
+    "preco": 9.90,
+    "descricao": "Anéis de cebola empanados e fritos"
+  },
+  {
+    "id": 13,
+    "nome": "Nuggets de Frango",
+    "categoria": "Acompanhamentos",
+    "preco": 12.90,
+    "descricao": "10 unidades de nuggets de frango"
+  },
+  {
+    "id": 14,
+    "nome": "Brownie",
+    "categoria": "Sobremesas",
+    "preco": 7.90,
+    "descricao": "Brownie de chocolate com sorvete"
+  },
+  {
+    "id": 15,
+    "nome": "Sorvete",
+    "categoria": "Sobremesas",
+    "preco": 5.90,
+    "descricao": "Sorvete de baunilha, chocolate ou morango"
+  }
+]
